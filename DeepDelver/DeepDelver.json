@@ -1,0 +1,16 @@
+{
+  "Author": "Roxyz0501",
+  "Name": "Deep Delver",
+  "InternalName": "DeepDelver",
+  "Punchline": "Plan each Deep Dungeon set and track nearby threats, supplies and time.",
+  "Description": "Deep Dungeon HUD for Palace of the Dead, Heaven-on-High, Eureka Orthos and Pilgrim’s Traverse. Monitor time, casts and supplies, mark hazards, review boss tips and compare floor splits. Open /ddv for settings, guides and history. Local only, no automated actions.",
+  "AssemblyVersion": "1.0.0.0",
+  "DalamudApiLevel": 15,
+  "LoadRequiredState": 1,
+  "LoadSync": true,
+  "LoadPriority": 1,
+  "RepoUrl": "https://github.com/Roxyz0501/DeepDelver",
+  "IconUrl": "https://raw.githubusercontent.com/Roxyz0501/DeepDelver/main/DeepDelver/images/icon.png",
+  "ApplicableVersion": "any",
+  "Tags": ["deep dungeon", "ディープダンジョン", "PotD", "HoH", "Orthos", "Pilgrim", "HUD"]
+}

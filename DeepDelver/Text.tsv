@@ -1,0 +1,98 @@
+Command	攻略パネルを開閉。/ddv mark で足元に注意印、/ddv undo で取消。	Toggle the panel. /ddv mark pins a hazard here, /ddv undo removes it.	Fenster umschalten. /ddv mark setzt eine Warnung, /ddv undo entfernt sie.	Panneau. /ddv mark marque un danger ici, /ddv undo annule.	창 전환. /ddv mark로 현재 위치에 위험 표시, /ddv undo로 취소.	切换面板。/ddv mark 标记脚下危险，/ddv undo 撤销。	切換面板。/ddv mark 標記腳下危險，/ddv undo 復原。
+Explore	探索	Explore	Erkundung	Exploration	탐색	探索	探索
+Guide	階層攻略	Floor guide	Etappentipps	Étages	층별 공략	楼层攻略	樓層攻略
+Stock	アイテム	Items	Gegenstände	Objets	아이템	道具	道具
+History	挑戦履歴	Runs	Verlauf	Historique	도전 기록	挑战记录	挑戰紀錄
+Settings	設定	Settings	Einstellungen	Réglages	설정	设置	設定
+Language	言語設定	Language settings	Sprache	Langue	언어 설정	语言设置	語言設定
+Support	支援	Support	Unterstützung	Soutien	후원	支持	支持
+LanguageHelp	表示言語はすぐに切り替わります。地名・敵・技・アイテムなどはゲームの言語で表示します。	Changes apply immediately. Game names, actions and items use the game language.	Gilt sofort. Namen, Aktionen und Gegenstände folgen der Spielsprache.	Effet immédiat. Les noms, actions et objets utilisent la langue du jeu.	바로 적용됩니다. 이름, 기술, 아이템은 게임 언어로 표시됩니다.	立即生效。名称、技能和道具使用游戏语言。	立即生效。名稱、技能和道具使用遊戲語言。
+Thanks	開発を応援する	Support development	Entwicklung unterstützen	Soutenir le développement	개발 후원	支持开发	支持開發
+Free	すべての機能を無料で利用できます。支援は任意です。	Every feature is free. Support is optional.	Alle Funktionen sind kostenlos. Unterstützung ist freiwillig.	Toutes les fonctions sont gratuites. Le soutien est facultatif.	모든 기능은 무료이며 후원은 선택 사항입니다.	所有功能均免费，支持完全自愿。	所有功能均免費，支持完全自願。
+Recipient	支援先  Roxyz0501	Recipient  Roxyz0501	Empfänger  Roxyz0501	Bénéficiaire  Roxyz0501	후원 대상  Roxyz0501	支持对象  Roxyz0501	支持對象  Roxyz0501
+Donate	Ko-fi で支援する	Support on Ko-fi	Auf Ko-fi unterstützen	Soutenir sur Ko-fi	Ko-fi에서 후원	在 Ko-fi 上支持	在 Ko-fi 上支持
+Standby	突入前の準備	Before you enter	Vor dem Betreten	Avant d’entrer	입장 준비	进入前准备	進入前準備
+Idle	突入すると探索状況を自動で表示します。階層攻略で次の区間を選び、アイテムで専用品の効果を確認できます。	Tracking starts inside a Deep Dungeon. Choose a set in Floor guide and review its special items in Items.	Die Erfassung beginnt im Tiefen Gewölbe. Etappe unter Etappentipps wählen und die Gegenstände prüfen.	Le suivi démarre dans le donjon. Choisissez une série dans Étages et consultez ses objets.	입장하면 자동으로 추적합니다. 층별 공략에서 구간을 선택하고 아이템 효과를 확인하세요.	进入深层迷宫后自动追踪。请在楼层攻略中选择区间，在道具页查看效果。	進入深層迷宮後自動追蹤。請在樓層攻略中選擇區間，於道具頁查看效果。
+Check	所持数を確認	Check bags	Inventar prüfen	Vérifier les sacs	소지품 확인	检查背包	檢查背包
+Bags	所持品4ページのみ。再確認すると更新します。	First four bags only. Check again to refresh.	Nur vier Inventarseiten. Erneut prüfen zum Aktualisieren.	Les quatre sacs uniquement. Revérifiez pour actualiser.	소지품 4개 탭만 확인합니다. 다시 눌러 갱신하세요.	仅限背包四页。再次检查以刷新。	僅限背包四頁。再次檢查以更新。
+Ready1	回復薬・食事・装備の耐久度を確認	Check potions, food and gear durability	Tränke, Essen und Haltbarkeit prüfen	Vérifier potions, repas et usure	회복약, 음식, 장비 내구도 확인	检查回复药、食物和耐久度	檢查回復藥、食物與耐久度
+Ready2	沈黙解除・スタン・詠唱中断の配置を確認	Check silence recovery, stun and interrupt binds	Tasten für Stille-Heilung, Betäubung und Unterbrechen prüfen	Vérifier les raccourcis contre Silence, pour étourdir et interrompre	침묵 해제, 기절, 시전 차단 단축키 확인	确认沉默解除、眩晕和打断按键	確認沉默解除、暈眩和打斷按鍵
+Ready3	宝箱を開ける人と緊急時のアイテム担当を決める	Assign chest duty and emergency item use	Truhen und Notfallgegenstände aufteilen	Répartir les coffres et les objets d’urgence	상자 개봉 및 긴급 아이템 담당 정하기	分配开箱和应急道具职责	分配開箱與緊急道具職責
+Section	区間	Set	Etappe	Série	구간	区间	區間
+Current	現在の階層へ	Current floor	Zur aktuellen Ebene	Étage actuel	현재 층으로	当前楼层	目前樓層
+Boss	ボス	Boss	Boss	Boss	보스	首领	首領
+Final	最終区間	Final set	Letzte Etappe	Dernière série	마지막 구간	最终区间	最終區間
+Note	この区間のメモ	Notes for this set	Notizen zur Etappe	Notes de la série	구간 메모	区间笔记	區間筆記
+Rule	壁沿いでも罠に注意。交戦は踏破済みの場所に引き、戦闘中は箱を開けない。	Watch for traps even near walls. Pull to cleared ground and leave chests until combat ends.	Auch an Wänden auf Fallen achten. Gegner auf geräumten Boden ziehen und Truhen erst danach öffnen.	Attention aux pièges près des murs. Attirez les ennemis en lieu sûr et attendez la fin du combat pour ouvrir les coffres.	벽 근처에서도 함정을 조심하세요. 지나온 곳으로 유인하고 전투가 끝나면 상자를 여세요.	贴墙也要小心陷阱。将敌人拉到走过的区域，脱战后再开箱。	靠牆也要小心陷阱。將敵人拉到走過的區域，脫戰後再開箱。
+Remaining	残り	Left	Rest	Reste	남은 시간	剩余	剩餘
+Here	この階	On floor	Ebene	Étage	현재 층	本层	本層
+Pace	1階あたり	Per floor	Pro Ebene	Par étage	층당	每层	每層
+Reserve	ボス用に確保（分）	Boss reserve (min)	Bossreserve (Min.)	Réserve du boss (min)	보스용 시간(분)	首领预留（分）	首領預留（分）
+Gear	魔器 武器 / 防具	Aetherpool arms / armor	Waffe / Rüstung	Arme / armure	마기 무기 / 방어구	魔器武器 / 防具	魔器武器 / 防具
+Pass	転移	Passage	Übergang	Passage	이동	传送	傳送
+Revive	再生	Return	Rückkehr	Retour	부활	复活	復活
+Hoard	埋もれた財宝	Hoard	Schatz	Trésor	묻힌 보물	埋藏的财宝	埋藏的財寶
+Steps	転移・再生は進捗値です。開放はゲーム内で確認してください。	Passage and return show raw progress. Check activation in game.	Rohwerte für Übergang und Rückkehr. Aktivierung im Spiel prüfen.	Valeurs brutes de progression. Vérifiez l’activation en jeu.	이동과 부활은 진행 수치입니다. 활성화는 게임에서 확인하세요.	传送和复活显示进度值，请在游戏中确认激活。	傳送與復活顯示進度值，請在遊戲中確認啟用。
+Enemy	敵	Enemy	Gegner	Ennemi	적	敌人	敵人
+Chest	宝箱	Chest	Truhe	Coffre	상자	宝箱	寶箱
+Ally	仲間	Ally	Gruppe	Allié	아군	队友	隊友
+Mark	注意印	Hazard	Warnung	Danger	위험	危险标记	危險標記
+Pin	足元に注意印	Mark here	Hier markieren	Marquer ici	발밑 표시	标记脚下	標記腳下
+Undo	1つ戻す	Undo	Zurück	Annuler	취소	撤销	復原
+Marked	この階の注意印	Marks on this floor	Marken dieser Ebene	Repères sur cet étage	이 층의 표시	本层标记	本層標記
+Scope	北が上。軌跡は通った場所です。罠の検知や安全の保証はありません。	North up. The trail shows past movement. Traps are not detected and routes may be unsafe.	Norden oben. Die Spur zeigt deinen Weg. Keine Fallenerkennung oder Sicherheitsgarantie.	Nord en haut. La trace indique le trajet parcouru. Les pièges ne sont pas détectés.	위가 북쪽입니다. 이동 경로만 표시하며 함정을 감지하거나 안전을 보장하지 않습니다.	上北。轨迹仅表示走过的位置，不探测陷阱，也不保证安全。	上北。軌跡僅表示走過的位置，不偵測陷阱，也不保證安全。
+Range	探知範囲 (y)	Range (y)	Radius (y)	Rayon (y)	범위 (y)	范围 (y)	範圍 (y)
+Map	判明した部屋	Revealed rooms	Bekannte Räume	Salles révélées	밝혀진 방	已发现房间	已發現房間
+Casts	敵の詠唱	Enemy casts	Zauber	Incantations	적 시전	敌人读条	敵人詠唱
+Interrupt	中断可	Interruptible	Unterbrechbar	Interruptible	차단 가능	可打断	可打斷
+You	自分対象	On you	Auf dich	Sur vous	나를 대상	目标是你	目標是你
+Near	周辺	Nearby	Umgebung	Alentours	주변	附近	附近
+Aggro	自分を狙う敵	Targeting you	Zielen auf dich	Vous ciblent	나를 노리는 적	以你为目标	以你為目標
+Low	HP低下	Low HP	Wenig LP	PV faibles	HP 부족	体力过低	體力過低
+Late	残り時間に注意	Time running low	Zeit wird knapp	Temps limité	시간 부족	剩余时间不足	剩餘時間不足
+Use	立て直し候補	Recovery options	Notfalloptionen	En cas d’urgence	위기 대응	应急选择	應急選擇
+Next	次の階	Next floor	Nächste Ebene	Étage suivant	다음 층	下一层	下一層
+Effects	階層効果	Floor effects	Ebeneneffekte	Effets d’étage	층 효과	楼层效果	樓層效果
+Active	効果中	Active	Aktiv	Actif	효과 중	生效中	生效中
+Full	上限	Full	Voll	Plein	최대	已满	已滿
+Ready	使用可	Usable	Nutzbar	Utilisable	사용 가능	可用	可用
+Held	所持	Held	Besitz	En sac	보유	持有	持有
+Blocked	使用不可	Unavailable	Gesperrt	Indisponible	사용 불가	不可用	不可用
+All	全種類	All items	Alle	Tous	전체	全部	全部
+ItemTip	名前にカーソルを合わせると効果を確認できます。使用はゲーム内で行ってください。	Hover a name to see its effect. Use items in game.	Für Details über den Namen fahren. Gegenstände im Spiel nutzen.	Survolez un nom pour lire l’effet. Utilisez les objets en jeu.	이름에 커서를 올려 효과를 확인하세요. 아이템은 게임에서 사용합니다.	悬停在名称上查看效果。请在游戏中使用道具。	游標停在名稱上可查看效果。請在遊戲中使用道具。
+Auto	突入中にHUDを表示	Show HUD in Deep Dungeons	HUD im Tiefen Gewölbe anzeigen	Afficher l’ATH dans le donjon	입장 시 HUD 표시	进入后显示 HUD	進入後顯示 HUD
+Lock	HUD固定・クリック透過	Lock HUD and pass clicks through	HUD sperren und Klicks durchlassen	Verrouiller l’ATH et laisser passer les clics	HUD 고정 및 클릭 통과	锁定 HUD 并穿透点击	鎖定 HUD 並穿透點擊
+Reset	HUDを画面内に戻す	Recenter HUD	HUD zentrieren	Recentrer l’ATH	HUD 위치 초기화	重置 HUD 位置	重設 HUD 位置
+Size	レーダー倍率	Radar scale	Radargröße	Taille du radar	레이더 배율	雷达缩放	雷達縮放
+Radar	周辺レーダー	Proximity radar	Umgebungsradar	Radar de proximité	주변 레이더	周围雷达	周圍雷達
+Trail	移動軌跡	Movement trail	Laufweg	Trajet parcouru	이동 경로	移动轨迹	移動軌跡
+ShowEnemies	敵と向き	Enemies and facing	Gegner und Blickrichtung	Ennemis et orientation	적 및 방향	敌人及朝向	敵人及朝向
+ShowChests	宝箱と財宝	Chests and hoards	Truhen und Schätze	Coffres et trésors	상자와 보물	宝箱与财宝	寶箱與財寶
+Tips	HUDに攻略ヒントを表示	Show tactical tips on HUD	Tipps im HUD anzeigen	Conseils sur l’ATH	HUD에 공략 팁 표시	HUD 显示攻略提示	HUD 顯示攻略提示
+Alerts	HP・残り時間・複数の敵を警告	Warn about HP, time and multiple attackers	LP-, Zeit- und Mehrfachangriffswarnung	Alertes de PV, de temps et d’ennemis multiples	HP, 시간 및 다수의 적 경고	体力、时间及多敌警告	體力、時間及多敵警告
+Hp	HP警告 (%)	HP warning (%)	LP-Warnung (%)	Alerte PV (%)	HP 경고 (%)	体力警告 (%)	體力警告 (%)
+Warn	残り時間の警告（分）	Time warning (min)	Zeitwarnung (Min.)	Alerte de temps (min)	남은 시간 경고(분)	剩余时间警告（分）	剩餘時間警告（分）
+Retry	再試行	Retry	Erneut versuchen	Réessayer	다시 시도	重试	重試
+Restored	設定を復元したか、破損データを除外しました。内容を確認してください。	Settings recovered or damaged data skipped. Please check your settings.	Einstellungen wiederhergestellt oder defekte Daten übersprungen. Bitte prüfen.	Réglages restaurés ou données corrompues ignorées. Vérifiez les réglages.	설정을 복원했거나 손상된 데이터를 건너뛰었습니다. 설정을 확인하세요.	已恢复设置或跳过损坏数据。请检查设置。	已還原設定或略過損壞資料。請檢查設定。
+Failed	保存先の読み書きに失敗しました。空き容量と権限を確認し、設定から再試行してください。	Storage error. Check disk space and permissions, then retry in Settings.	Speicherfehler. Speicherplatz und Rechte prüfen, unter Einstellungen erneut versuchen.	Erreur de stockage. Vérifiez l’espace et les droits, puis réessayez dans Réglages.	저장소 오류입니다. 여유 공간과 권한을 확인하고 설정에서 다시 시도하세요.	存储失败。请检查空间和权限，然后在设置中重试。	儲存失敗。請檢查空間和權限，然後在設定中重試。
+Paused	データ取得または描画を停止しました。/ddv で再試行してください。	Data or display paused. Use /ddv to retry.	Daten oder Anzeige pausiert. Mit /ddv erneut versuchen.	Lecture ou affichage en pause. Réessayez avec /ddv.	조회 또는 표시가 중지됐습니다. /ddv로 다시 시도하세요.	读取或显示已暂停。输入 /ddv 重试。	讀取或顯示已暫停。輸入 /ddv 重試。
+Empty	記録はまだありません。区間の終了時に自動で記録します。	No runs yet. Each set is logged when tracking ends.	Noch keine Einträge. Jede Etappe wird am Ende gespeichert.	Aucune série. Le suivi est enregistré à la fin de chaque série.	아직 기록이 없습니다. 구간 종료 시 자동으로 기록합니다.	暂无记录，区间结束时自动记录。	暫無紀錄，區間結束時自動記錄。
+Started	開始（現地時刻）	Start (local)	Start (lokal)	Début (local)	시작(현지)	开始（本地）	開始（本機）
+Elapsed	計測時間	Tracked	Erfasst	Durée	측정 시간	计时	計時
+Deaths	戦闘不能	KOs	K. o.	K.-O.	전투 불능	倒地	倒地
+Clear	踏破	Clear	Geschafft	Réussi	완료	通关	通關
+Ended	計測終了	Ended	Beendet	Terminé	종료	结束	結束
+Select	行を選ぶと各階のタイムを表示します。比較基準は同じ開始階の記録を選んでください。	Select a run to see floor splits. Pin a run with the same starting floor to compare.	Eintrag für Zeiten wählen. Zum Vergleich einen Lauf mit gleichem Start fixieren.	Choisissez une série pour ses temps. Épinglez une série de même départ pour comparer.	기록을 선택하면 층별 시간이 표시됩니다. 시작 층이 같은 기록을 비교 기준으로 지정하세요.	选择记录查看分层时间。固定起始楼层相同的记录以比较。	選擇紀錄查看各層時間。固定起始樓層相同的紀錄以比較。
+Compare	比較基準にする	Set reference	Als Referenz	Définir comme référence	비교 기준 설정	设为基准	設為基準
+Unpin	比較を解除	Clear reference	Referenz lösen	Retirer la référence	비교 해제	取消比较	取消比較
+Reference	比較基準	Reference	Referenz	Référence	비교 기준	比较基准	比較基準
+Result	結果	Result	Ergebnis	Résultat	결과	结果	結果
+HudHelp	HUDは空白部分をドラッグして移動できます。/ddv hud で表示切替、/ddv mark で現在地に注意印を追加します。	Drag empty HUD space to move. /ddv hud toggles it. /ddv mark marks your position.	An freier Fläche ziehen. /ddv hud schaltet die Anzeige um. /ddv mark markiert den Standort.	Déplacez l’ATH en tirant sur une zone libre. /ddv hud bascule l’affichage. /ddv mark marque votre position.	빈 곳을 끌어 이동하세요. /ddv hud로 전환하고 /ddv mark로 위치를 표시하세요.	拖动空白处移动 HUD。/ddv hud 切换显示，/ddv mark 标记当前位置。	拖曳空白處移動 HUD。/ddv hud 切換顯示，/ddv mark 標記目前位置。
+Wait	階層データを待っています	Waiting for floor data	Warte auf Ebenendaten	En attente de l’étage	층 정보 대기 중	等待楼层数据	等待樓層資料
+Plan	時間配分の目安	Time budget	Zeitplanung	Temps prévu	시간 배분	时间分配	時間分配
+NoScan	所持品を取得できません。ログイン状態を確認してください。	Bags unavailable. Check that you are logged in.	Inventar nicht verfügbar. Anmeldung prüfen.	Sacs indisponibles. Vérifiez la connexion.	소지품 조회 불가. 로그인 상태를 확인하세요.	无法读取背包，请确认登录状态。	無法讀取背包，請確認登入狀態。
+Bestiary	要注意敵	Threats	Gefahren	Menaces	주의할 적	危险敌人	危險敵人
+Lookup	敵の名前や対処法を入力して絞り込めます。掲載は一部の敵のみです。	Search by enemy name or tactic. Only selected threats are listed.	Nach Gegner oder Taktik suchen. Nur ausgewählte Gefahren sind aufgeführt.	Filtrez par nom ou tactique. Seules certaines menaces sont répertoriées.	적 이름이나 대처법으로 검색하세요. 일부 적만 수록했습니다.	按敌人名称或应对方式筛选。仅列出部分危险敌人。	依敵人名稱或應對方式篩選。僅列出部分危險敵人。
+Tactic	対処のポイント	Tactic	Taktik	Tactique	대처법	应对方式	應對方式
+Effect	効果	Effect	Wirkung	Effet	효과	效果	效果
+Gap	HP差（ポイント）	HP gap (points)	LP-Abstand (Punkte)	Écart de PV (points)	HP 차이(포인트)	血量差（百分点）	血量差（百分點）
