@@ -27,15 +27,16 @@ public sealed class Plugin : IDalamudPlugin
     private readonly object gate = new();
     private volatile bool stopping;
     private bool disposed, failureNotified, recoveryNotified;
-    private int readErrors, drawErrors;
-    private long nextRead, nextDraw, outsideSince;
+    private int readErrors, drawErrors, positionErrors;
+    private long nextRead, nextDraw, nextPositions, outsideSince;
     private uint territory;
     private int Lang => Storage.LanguageIndex(storage.Config.Language);
     private string T(string key) => Loc.Get(Lang, key);
 
     public Plugin(IDalamudPluginInterface pi, ICommandManager commands, IFramework framework,
         IClientState client, IChatGui chat, IGameLifecycle lifetime, IPluginLog log, ICondition condition,
-        IDutyState duty, IObjectTable objects, ITargetManager target, IDataManager data, IGameInventory inventory)
+        IDutyState duty, IObjectTable objects, ITargetManager target, IDataManager data, IGameInventory inventory,
+        IGameGui gui)
     {
         this.host = pi;
         this.commands = commands;
@@ -52,7 +53,7 @@ public sealed class Plugin : IDalamudPlugin
         fonts = new(pi.UiBuilder.FontAtlas);
         command = new CommandInfo(Command) { HelpMessage = T("Command") };
         panel = new Panel(storage, live, () => command.HelpMessage = T("Command"),
-            bags => bags.Refresh(inventory, data, client.IsLoggedIn));
+            bags => bags.Refresh(inventory, data, client.IsLoggedIn), gui.WorldToScreen);
         if (!commands.AddHandler("/ddv", command))
         {
             fonts.Dispose();
@@ -71,7 +72,7 @@ public sealed class Plugin : IDalamudPlugin
 
     private void Open()
     {
-        readErrors = drawErrors = 0;
+        readErrors = drawErrors = positionErrors = 0;
         nextRead = nextDraw = 0;
         panel.Open = true;
     }
@@ -95,7 +96,7 @@ public sealed class Plugin : IDalamudPlugin
                 return;
             case "config": OpenSettings(); return;
         }
-        if (panel.Open && readErrors < 3 && drawErrors < 3) panel.Open = false;
+        if (panel.Open && readErrors < 3 && drawErrors < 3 && positionErrors < 3) panel.Open = false;
         else Open();
     }
 
@@ -132,7 +133,34 @@ public sealed class Plugin : IDalamudPlugin
     private void Update(IFramework sender)
     {
         var now = Environment.TickCount64;
-        if (stopping || now < nextRead) return;
+        if (stopping) return;
+        if (now < nextRead)
+        {
+            if (positionErrors >= 3 || now < nextPositions || !panel.Ready || panel.Survey.Dangers.Count == 0 ||
+                !storage.Config.AutoHud || !storage.Config.ThreatMarkers || panel.Trip.Completed) return;
+            lock (gate)
+            {
+                if (stopping) return;
+                try
+                {
+                    if (!client.IsLoggedIn || !live.MapReady || client.TerritoryType != territory)
+                    {
+                        panel.Ready = false;
+                        panel.Survey.Dangers.Clear();
+                        return;
+                    }
+                    RefreshPositions(now);
+                    positionErrors = 0;
+                }
+                catch (Exception e)
+                {
+                    panel.Survey.Dangers.Clear();
+                    nextPositions = now + 3000;
+                    Failure(ref positionErrors, e);
+                }
+            }
+            return;
+        }
         lock (gate)
         {
             if (stopping) return;
@@ -154,6 +182,7 @@ public sealed class Plugin : IDalamudPlugin
             try
             {
                 Poll(now);
+                if (panel.Ready && panel.Survey.Dangers.Count != 0) RefreshPositions(now);
                 readErrors = 0;
             }
             catch (Exception e)
@@ -163,6 +192,12 @@ public sealed class Plugin : IDalamudPlugin
                 Failure(ref readErrors, e);
             }
         }
+    }
+
+    private void RefreshPositions(long now)
+    {
+        nextPositions = Math.Max(nextPositions, now + 34);
+        panel.Survey.Dangers.Refresh(objects, storage.Config.ThreatMarkers);
     }
 
     private void Poll(long now)

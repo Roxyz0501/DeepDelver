@@ -19,6 +19,11 @@ internal sealed class Config
     public bool ShowTips { get; set; } = true;
     public bool ShowChests { get; set; } = true;
     public bool ShowEnemies { get; set; } = true;
+    public bool ThreatMarkers { get; set; } = true;
+    public bool ThreatOverlay { get; set; } = true;
+    public int ThreatLimit { get; set; } = 4;
+    public int ThreatX { get; set; } = 98;
+    public int ThreatY { get; set; } = 15;
     public bool ShowCasts { get; set; } = true;
     public bool ShowTrail { get; set; } = true;
     public bool ShowMap { get; set; } = true;
@@ -32,6 +37,7 @@ internal sealed class Config
 
     internal bool Valid() => Version == 1 && Reserve is >= 0 and <= 60 && Range is >= 1 and <= 250
         && DangerHp is >= 0 and <= 100 && WarnMinutes is >= 0 and <= 60 && Scale is >= 0.25f and <= 4
+        && ThreatLimit is >= 1 and <= 6 && ThreatX is >= 0 and <= 100 && ThreatY is >= 0 and <= 100
         && Notes is { Count: <= 128 } && Notes.All(n => n.Key.Length <= 64 && n.Value is { Length: <= 4096 });
 }
 

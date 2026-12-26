@@ -53,8 +53,21 @@ internal sealed partial class Panel
             {
                 case Kind.Enemy:
                     draw.AddLine(p, p + new Vector2(MathF.Sin(c.Rotation), MathF.Cos(c.Rotation)) * 10, color, 2);
-                    draw.AddCircleFilled(p, c.Aggro ? 5 : 3.5f, color, 12);
-                    if (c.Targeted || c.Aimed) draw.AddCircle(p, 7, Color(c.Aimed ? Gold : Vector4.One), 16, 1.5f);
+                    int number = WarningNumber(c);
+                    if (number > 0)
+                    {
+                        float r = number < 10 ? 7.5f : 9f;
+                        draw.AddCircleFilled(p,r+1,Color(Deep),20);
+                        draw.AddCircleFilled(p,r,Color(AlertColor(c)),20);
+                        if (c.Targeted) draw.AddCircle(p,r+1.5f,Color(Vector4.One),20,1.5f);
+                        var offset = ImGui.CalcTextSize(Numbers[number])*(6.5f/ImGui.GetFontSize());
+                        draw.AddText(ImGui.GetFont(),13,p-offset,Color(Deep),Numbers[number]);
+                    }
+                    else
+                    {
+                        draw.AddCircleFilled(p, c.Aggro ? 5 : 3.5f, color, 12);
+                        if (c.Targeted || c.Aimed) draw.AddCircle(p, 7, Color(c.Aimed ? Gold : Vector4.One), 16, 1.5f);
+                    }
                     break;
                 case Kind.Chest:
                     draw.AddRectFilled(p - new Vector2(4), p + new Vector2(4), color, 1);
@@ -167,9 +180,11 @@ internal sealed partial class Panel
         }
     }
 
-    private void Tactics()
+    private int WarningNumber(Contact c) =>
+        C.AutoHud && C.ThreatMarkers && !Trip.Completed && c.Slot >= 0 ? Survey.Dangers.NumberOf(c.ObjectId) : 0;
+
+    private void EnemyTip()
     {
-        if (!C.ShowTips) return;
         var focus = Survey.Focus;
         if (focus == null || Guide.Enemy(focus.Value.NameId, L).Length == 0)
             foreach (var c in Survey.Contacts)
@@ -179,6 +194,12 @@ internal sealed partial class Panel
             Label($"{enemy.Name}  {enemy.Distance:0}y   {enemy.Hp}%", Gold, true, true);
             Label(hint, wrap:true);
         }
+    }
+
+    private void Tactics()
+    {
+        if (!C.ShowTips) return;
+        if (!C.ThreatOverlay) EnemyTip();
         if (Boss(live.Dungeon, live.Floor) is var boss && boss > 0 && live.Floor >= boss-1 && live.Floor <= boss)
         {
             Label($"{T("Boss")}  {boss}F", Gold);
@@ -278,7 +299,9 @@ internal sealed partial class Panel
                 int shown = 0;
                 foreach (var c in Survey.Contacts)
                 {
-                    Label($"{c.Distance,3:0}y  {Legend(c.Kind)}", Tint(c.Kind));
+                    int number = WarningNumber(c);
+                    if (number > 0) Label($"{c.Distance,3:0}y  #{number}", AlertColor(c));
+                    else Label($"{c.Distance,3:0}y  {Legend(c.Kind)}", Tint(c.Kind));
                     if (c.Kind == Kind.Enemy)
                     {
                         ImGui.SameLine();

@@ -10,11 +10,13 @@ internal enum Kind { Enemy, Chest, Exit, Return, Hoard, Ally, Marker }
 
 internal readonly record struct Contact(Kind Kind, Vector2 Position, float Distance, string Name,
     uint NameId = 0, int Hp = -1, bool Targeted = false, bool Aggro = false, string Cast = "",
-    float Seconds = 0, bool Interrupt = false, bool Aimed = false, float Rotation = 0);
+    float Seconds = 0, bool Interrupt = false, bool Aimed = false, float Rotation = 0,
+    ulong ObjectId = 0, int Slot = -1);
 
 internal sealed class Survey
 {
     public readonly List<Contact> Contacts = new(80);
+    internal readonly ThreatList Dangers = new();
     public readonly List<Vector2> Trail = new(160);
     public readonly List<Vector2> Marks = new(24);
     public Vector2 Origin;
@@ -34,6 +36,12 @@ internal sealed class Survey
     }
 
     internal void HideContacts()
+    {
+        Dangers.Clear();
+        ResetScan();
+    }
+
+    private void ResetScan()
     {
         Contacts.Clear();
         Focus = Cast = null;
@@ -78,7 +86,9 @@ internal sealed class Survey
 
     public void Scan(IObjectTable objects, IDataManager data, ITargetManager targets, ICharacter player, Config cfg)
     {
-        HideContacts();
+        ResetScan();
+        var track = cfg.AutoHud && (cfg.ThreatMarkers || cfg.ThreatOverlay);
+        Dangers.Begin();
         Move(new(player.Position.X, player.Position.Z), cfg.ShowTrail);
         Facing = player.Rotation;
         Hp = Health(player);
@@ -88,7 +98,7 @@ internal sealed class Survey
         {
             var kind = obj.ObjectKind switch
             {
-                ObjectKind.BattleNpc when cfg.ShowEnemies || cfg.ShowCasts => Kind.Enemy,
+                ObjectKind.BattleNpc when cfg.ShowEnemies || cfg.ShowCasts || track => Kind.Enemy,
                 ObjectKind.Treasure when cfg.ShowChests && obj.IsTargetable => Kind.Chest,
                 ObjectKind.EventObj => Point(obj.BaseId),
                 ObjectKind.Pc when obj.GameObjectId != me => Kind.Ally,
@@ -106,10 +116,12 @@ internal sealed class Survey
             }
             if (obj is not IBattleNpc mob || !mob.IsTargetable || mob.IsDead ||
                 (mob.StatusFlags & StatusFlags.Hostile) == 0) continue;
-            var selected = target == mob.GameObjectId;
+            var id64 = mob.GameObjectId;
+            var selected = target == id64;
             bool casting = cfg.ShowCasts && mob.IsCasting && mob.TotalCastTime > mob.CurrentCastTime;
-            if (!cfg.ShowEnemies && !casting) continue;
             var nameId = mob.NameId;
+            bool danger = track && Guide.Enemy(nameId, 1).Length != 0;
+            if (!cfg.ShowEnemies && !casting && !danger) continue;
             if (!names.TryGetValue(nameId, out var name))
             {
                 name = mob.Name.TextValue;
@@ -128,13 +140,16 @@ internal sealed class Survey
             }
             var contact = new Contact(Kind.Enemy, point, distance, name, nameId, Health(mob),
                 selected, mob.TargetObjectId == me, spell, casting ? mob.TotalCastTime - mob.CurrentCastTime : 0,
-                casting && mob.IsCastInterruptible, casting && mob.CastTargetObjectId == me, mob.Rotation);
+                casting && mob.IsCastInterruptible, casting && mob.CastTargetObjectId == me, mob.Rotation,
+                id64, danger ? mob.ObjectIndex : -1);
+            if (danger) Dangers.Add(contact);
             if (casting && (Cast == null || Priority(contact, Cast.Value))) Cast = contact;
             if (!cfg.ShowEnemies) continue;
             if (contact.Aggro) Threats++;
             if (Focus == null || selected || (!Focus.Value.Targeted && distance < Focus.Value.Distance)) Focus = contact;
             Contacts.Add(contact);
         }
+        Dangers.Finish();
         foreach (var p in Marks)
         {
             float d = Vector2.Distance(p, Origin);

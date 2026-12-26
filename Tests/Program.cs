@@ -28,6 +28,7 @@ internal static class Program
         Add("Storage", StorageChecks.Run());
         Add("Live", LiveChecks.Run(data));
         Add("Services", HostChecks.Run());
+        Add("Threat geometry and persistence", ThreatChecks.Logic());
         Logic();
         if (data != null) Ui(data);
         Console.WriteLine($"Passed {total} checks.");
@@ -215,6 +216,20 @@ internal static class Program
             panel.Reset();
             Frame(); Frame();
             Capture("ready");
+            Click(centers[5]);
+            Click(new(417,245));
+            Check(!storage.Config.ThreatMarkers && storage.Config.ThreatOverlay, "markers independent");
+            Click(new(417,245));
+            Click(new(418,281));
+            Check(storage.Config.ThreatMarkers && !storage.Config.ThreatOverlay, "overlay independent");
+            Click(new(418,281));
+            Click(new(418,425));
+            Frame(); Frame();
+            Capture("threat-settings");
+            Check((bool)typeof(DeepDelver.Panel).GetField("showSample", BindingFlags.Instance|BindingFlags.NonPublic)!
+                .GetValue(panel)!, "preview outside duty");
+            Click(centers[0]);
+            Add("Threat overlay", ThreatChecks.Render(storage, live, fonts, Capture));
             Console.WriteLine("Native rendering: 56 tab/language combinations, settings callback, 4 CJK font faces.");
         }
         finally

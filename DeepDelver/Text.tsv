@@ -96,3 +96,10 @@ Lookup	敵の名前や対処法を入力して絞り込めます。掲載は一�
 Tactic	対処のポイント	Tactic	Taktik	Tactique	대처법	应对方式	應對方式
 Effect	効果	Effect	Wirkung	Effet	효과	效果	效果
 Gap	HP差（ポイント）	HP gap (points)	LP-Abstand (Punkte)	Écart de PV (points)	HP 차이(포인트)	血量差（百分点）	血量差（百分點）
+ThreatMarkers	要注意敵の頭上に番号を表示	Number dangerous enemies overhead	Gefährliche Gegner mit Nummern markieren	Numéroter les ennemis dangereux	주의할 적 머리 위에 번호 표시	在危险敌人头顶显示编号	在危險敵人頭頂顯示編號
+ThreatOverlay	要注意敵の対処法をオーバーレイに表示	Show tactics in the threat overlay	Taktiken im Warnfenster anzeigen	Afficher les tactiques en surimpression	위험 알림 창에 대처법 표시	在浮窗中显示敌人应对方式	在浮動視窗中顯示敵人應對方式
+ThreatLimit	対処法を表示する敵の数	Maximum enemies with tips	Max. Gegner mit Tipps	Nombre maximal de conseils	대처법을 표시할 적 수	显示提示的敌人上限	顯示提示的敵人上限
+ThreatX	オーバーレイの横位置 (%)	Overlay horizontal position (%)	Horizontale Position (%)	Position horizontale (%)	알림 창 가로 위치 (%)	浮窗水平位置 (%)	浮動視窗水平位置 (%)
+ThreatY	オーバーレイの縦位置 (%)	Overlay vertical position (%)	Vertikale Position (%)	Position verticale (%)	알림 창 세로 위치 (%)	浮窗垂直位置 (%)	浮動視窗垂直位置 (%)
+PreviewThreats	要注意敵の表示見本	Threat overlay preview	Vorschau des Warnfensters	Aperçu des menaces	위험 알림 미리보기	危险提示预览	危險提示預覽
+ThreatHelp	頭上と一覧の同じ番号が同じ敵です。自分を狙う敵は赤、選択中の敵は白枠で表示します。表示は自分だけに見えます。	Match the numbers above enemies to the list. Red means targeting you. A white ring marks your target. Only you see these alerts.	Nummern über Gegnern entsprechen der Liste. Rot bedeutet, dass du das Ziel bist. Dein Ziel hat einen weißen Ring. Nur du siehst die Hinweise.	Les numéros correspondent à la liste. En rouge, les ennemis qui vous visent. Le cercle blanc indique votre cible. Vous seul voyez ces alertes.	머리 위와 목록의 번호가 같으면 같은 적입니다. 나를 노리면 빨간색, 선택한 적은 흰 테두리로 표시됩니다. 자신에게만 보입니다.	头顶编号与列表对应。以你为目标的敌人显示红色，选中的敌人带白框。仅自己可见。	頭頂編號與清單對應。以你為目標的敵人顯示紅色，選取的敵人帶白框。僅自己可見。

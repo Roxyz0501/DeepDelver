@@ -5,7 +5,10 @@ using static DeepDelver.Route;
 
 namespace DeepDelver;
 
-internal sealed partial class Panel(Storage storage, Live live, Action languageChanged, Action<Bags> check)
+internal delegate bool ProjectPoint(Vector3 world, out Vector2 screen);
+
+internal sealed partial class Panel(Storage storage, Live live, Action languageChanged, Action<Bags> check,
+    ProjectPoint? project = null)
 {
     internal bool Open, SettingsRequested, Ready;
     internal Expedition Trip = new();
@@ -73,7 +76,12 @@ internal sealed partial class Panel(Storage storage, Live live, Action languageC
         ImGui.PushStyleVar(ImGuiStyleVar.ItemSpacing, new Vector2(9, 7));
         try
         {
-            if (Ready && C.AutoHud) Hud();
+            previewThreats = false;
+            if (Ready && C.AutoHud)
+            {
+                if (!Trip.Completed) DrawDangers();
+                Hud();
+            }
             if (!Open) return;
             var view = ImGui.GetMainViewport();
             var size = Vector2.Min(view.WorkSize, new(960, 675));
@@ -105,6 +113,7 @@ internal sealed partial class Panel(Storage storage, Live live, Action languageC
                 }
             }
             finally { ImGui.End(); }
+            if (previewThreats && !Ready && Open) DrawSampleThreat();
         }
         finally { ImGui.PopStyleVar(3); ImGui.PopStyleColor(3); }
     }
@@ -360,6 +369,18 @@ internal sealed partial class Panel(Storage storage, Live live, Action languageC
         ImGui.SameLine();
         if (Button("Reset")) recenter = true;
         Label(T("HudHelp"), Muted, wrap:true);
+        Section(T("Bestiary"));
+        Toggle("ThreatMarkers", C.ThreatMarkers, v => C.ThreatMarkers = v);
+        Toggle("ThreatOverlay", C.ThreatOverlay, v => C.ThreatOverlay = v);
+        if (C.ThreatOverlay)
+        {
+            Slider("ThreatLimit", C.ThreatLimit, 1, 6, v => C.ThreatLimit = v);
+            Slider("ThreatX", C.ThreatX, 0, 100, v => C.ThreatX = v);
+            Slider("ThreatY", C.ThreatY, 0, 100, v => C.ThreatY = v);
+            if (!Ready) ImGui.Checkbox($"{T("PreviewThreats")}###PreviewThreats", ref showSample);
+            previewThreats = showSample;
+        }
+        Label(T("ThreatHelp"), Muted, wrap:true);
         Section(T("Explore"));
         Toggle("Radar", C.Radar, v => C.Radar = v);
         Toggle("Map", C.ShowMap, v => C.ShowMap = v);

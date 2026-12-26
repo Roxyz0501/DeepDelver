@@ -42,6 +42,8 @@ internal sealed class Live(ICondition? condition, ExcelModule excel)
     private readonly Dictionary<(EffectKind Kind, byte Id), LiveEffect> effectCache = [];
 
     internal bool InDungeon => condition?[ConditionFlag.InDeepDungeon] == true;
+    internal bool MapReady => InDungeon && !condition![ConditionFlag.BetweenAreas] &&
+        !condition[ConditionFlag.BetweenAreas51];
     internal int Dungeon { get; private set; }
     internal int Floor { get; private set; }
     internal int Seconds { get; private set; } = -1;
@@ -110,8 +112,7 @@ internal sealed class Live(ICondition? condition, ExcelModule excel)
 
     internal unsafe bool Read(uint localEntityId)
     {
-        if (!InDungeon || localEntityId is 0 or 0xE0000000 ||
-            condition![ConditionFlag.BetweenAreas] || condition[ConditionFlag.BetweenAreas51]) return false;
+        if (!MapReady || localEntityId is 0 or 0xE0000000) return false;
         var framework = EventFramework.Instance();
         if (framework == null) return false;
         var director = framework->GetInstanceContentDeepDungeon();

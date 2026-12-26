@@ -59,17 +59,20 @@ internal static class HostChecks
 
         // The test data has no game pointers. Each property is supplied individually.
         IBattleNpc Actor(ulong id, float x, bool hostile = true, bool dead = false, bool targetable = true,
-            bool cast = false, bool aimed = false, uint hp = 1, uint max = 3) =>
+            bool cast = false, bool aimed = false, uint hp = 1, uint max = 3,
+            uint? nameId = null, ushort? slot = null, float radius = 1.25f, float height = 0) =>
             Mock<IBattleNpc>((name, _) => name switch
             {
-                "get_ObjectKind" => id <= 2 ? ObjectKind.Pc : ObjectKind.BattleNpc,
+                "get_ObjectKind" => id is 1 or 2 ? ObjectKind.Pc : ObjectKind.BattleNpc,
                 "get_GameObjectId" => id,
-                "get_Position" => new Vector3(x, 0, 0),
+                "get_ObjectIndex" => slot ?? (ushort)id,
+                "get_HitboxRadius" => radius,
+                "get_Position" => new Vector3(x, height, 0),
                 "get_Rotation" => 0.75f,
                 "get_IsDead" => dead,
                 "get_IsTargetable" => targetable,
-                "get_NameId" => (uint)id,
-                "get_Name" => Name(id),
+                "get_NameId" => nameId ?? (uint)id,
+                "get_Name" => Name(nameId ?? (uint)id),
                 "get_MaxHp" => max,
                 "get_CurrentHp" => hp,
                 "get_StatusFlags" => hostile ? StatusFlags.Hostile : (StatusFlags)0,
@@ -92,7 +95,7 @@ internal static class HostChecks
                 _ => throw new NotSupportedException(name)
             });
         var player = Actor(1, 0);
-        var selected = Actor(4, 5, cast: true);
+        IBattleNpc? selected = Actor(4, 5, cast: true);
         var entries = new List<IGameObject>
         {
             player, Actor(2, 3), Actor(3, 2, cast: true, aimed: true), selected,
@@ -144,6 +147,143 @@ internal static class HostChecks
         check(survey.Focus is { NameId: 3, Targeted: false } && survey.Cast == null, "nearest fallback, casts off");
         survey.Clear();
         check(survey.Marks.Count == 0 && survey.Contacts.Count == 0 && survey.Focus == null, "floor reset");
+
+        // Two copies of the same enemy swap distance and enumeration order. Their badges
+        // must be tied to the live instances, independently of the shared advice row.
+        const uint mimic = 2566, hornet = 4981;
+        const ulong near = 0x10000000B, far = 0x20000000B;
+        var dangers = survey.Dangers;
+        void Sample(params IBattleNpc[] actors)
+        {
+            int before = scans;
+            entries.Clear();
+            entries.Add(player);
+            entries.AddRange(actors);
+            survey.Scan(table, data, targets, player, cfg);
+            check(scans == before + 1, "danger scan shares the object traversal");
+        }
+
+        cfg = new Config { Range = 30 };
+        check(cfg.AutoHud && cfg.ThreatMarkers && cfg.ThreatOverlay, "danger warnings default on");
+        selected = null;
+        var a = Actor(near, 4, nameId: mimic, slot: 12);
+        var b = Actor(far, 30, nameId: mimic, slot: 19);
+        var ordinary = Actor(14, 1);
+        Sample(b, ordinary, Actor(15, 3, dead: true, nameId: hornet), a,
+            Actor(16, 2, hostile: false, nameId: hornet), Actor(17, 31, nameId: hornet),
+            Actor(18, 1, targetable: false, nameId: hornet), Actor(20, float.NaN, nameId: hornet),
+            Actor(0, 1, nameId: hornet, slot: 25), Actor(0xE0000000, 2, nameId: hornet, slot: 26));
+        check(dangers.Count == 2 && dangers[0].Enemy is { ObjectId: near, Slot: 12, Targeted: false } &&
+            dangers[1].Enemy is { ObjectId: far, Slot: 19, Distance: 30 }, "eligible nearby enemies without a target");
+        check(dangers[0].Enemy.Name == dangers[1].Enemy.Name && dangers[0].Number > 0 &&
+            dangers[1].Number > 0 && dangers[0].Number != dangers[1].Number, "unique badges for same-name enemies");
+        var numberA = dangers[0].Number;
+        var numberB = dangers[1].Number;
+        a = Actor(near, 21, nameId: mimic, slot: 12);
+        b = Actor(far, 2, nameId: mimic, slot: 19);
+        Sample(a, b);
+        check(dangers[0].Enemy.ObjectId == far && dangers[0].Number == numberB &&
+            dangers[1].Enemy.ObjectId == near && dangers[1].Number == numberA, "badges survive a distance swap");
+        selected = a;
+        Field<Dictionary<uint, string>>(survey, "actions")[99] = "Test cast";
+        var aimed = Actor(21, 27, cast: true, aimed: true, nameId: hornet);
+        Sample(b, aimed, a);
+        check(dangers.Count == 3 && dangers[0].Number == numberA && dangers[0].Enemy.Targeted &&
+            dangers[1].Enemy.Aimed && dangers[2].Number == numberB, "target then aimed cast before nearest idle enemy");
+        selected = null;
+        Sample(b, Actor(22, 19, aimed: true, nameId: hornet));
+        check(dangers[0].Enemy.Aggro && dangers[1].Number == numberB, "attacker precedes idle enemy");
+        Sample(b, Actor(23, 19, cast: true, nameId: hornet));
+        check(dangers[0].Enemy.Cast == "Test cast" && dangers[1].Number == numberB, "caster precedes idle enemy");
+        Sample(b, Actor(24, 6, nameId: hornet, slot: 12));
+        check(dangers.Count == 2 && dangers[0].Number == numberB &&
+            dangers[1].Enemy is { ObjectId: 24, NameId: hornet, Slot: 12 }, "slot reuse replaces stale enemy and advice");
+        Sample(Actor(far, 2, dead: true, nameId: mimic, slot: 19), ordinary);
+        check(dangers.Count == 0, "death and despawn remove warnings");
+
+        cfg.ShowCasts = cfg.ShowEnemies = cfg.ShowTips = false;
+        cfg.ThreatMarkers = false;
+        Sample(b, ordinary);
+        check(dangers.Count == 1 && survey.Contacts.Count == 0 && survey.Focus == null,
+            "advice only, independent of radar and HUD tips");
+        cfg.ThreatMarkers = true;
+        cfg.ThreatOverlay = false;
+        Sample(a);
+        check(dangers.Count == 1 && dangers[0].Enemy.ObjectId == near, "marker only");
+        cfg.ThreatMarkers = false;
+        Sample(a);
+        check(dangers.Count == 0, "both displays disabled");
+        cfg.ThreatMarkers = cfg.ThreatOverlay = true;
+        cfg.AutoHud = false;
+        Sample(a);
+        check(dangers.Count == 0, "master HUD disabled while panel is open");
+        cfg.AutoHud = true;
+        Sample(a);
+        check(dangers.Count == 1, "resume without targeting");
+
+        // The fast update only looks at the slot identified by the previous scan.
+        // Simulate the client replacing the occupant without notifying the plugin.
+        IGameObject? current = a;
+        int reads = 0, length = 13;
+        var slots = Mock<IObjectTable>((method, args) =>
+        {
+            if (method == "get_Length") return length;
+            if (method != "get_Item" || (int)args[0]! != 12) throw new NotSupportedException(method);
+            ++reads;
+            return current;
+        });
+        dangers.Refresh(slots, markers: true);
+        var badge = dangers[0];
+        check(reads == 1 && badge.Valid && badge.Head.X == 21 && badge.Head.Y > 0,
+            "project a height above the current occupant");
+        current = Actor(near, 8, nameId: mimic, slot: 12, height: 4);
+        dangers.Refresh(slots, markers: true);
+        check(reads == 2 && dangers[0].Valid && dangers[0].Head.X == 8 && dangers[0].Head.Y > 4 &&
+            dangers[0].Number == badge.Number, "follow a moving target without renumbering or re-enumeration");
+        current = Actor(near, 8, nameId: mimic, slot: 12, radius: float.NaN);
+        dangers.Refresh(slots, markers: true);
+        check(dangers[0].Valid && float.IsFinite(dangers[0].Head.Y), "non-finite radius fallback");
+        foreach (var invalid in new IGameObject?[]
+        {
+            null, Point(2007187, 8), Actor(far, 8, nameId: mimic, slot: 12),
+            Actor(near, 8, nameId: hornet, slot: 12), Actor(near, 8, dead: true, nameId: mimic, slot: 12),
+            Actor(near, 8, targetable: false, nameId: mimic, slot: 12),
+            Actor(near, 8, hostile: false, nameId: mimic, slot: 12),
+            Actor(near, float.PositiveInfinity, nameId: mimic, slot: 12),
+            Actor(near, 8, nameId: mimic, slot: 12, height: float.NaN)
+        })
+        {
+            current = a;
+            dangers.Refresh(slots, markers: true);
+            check(dangers[0].Valid, "recover after transient disappearance");
+            current = invalid;
+            dangers.Refresh(slots, markers: true);
+            check(!dangers[0].Valid, "suppress empty, changed, invalid or dead occupant");
+        }
+        current = a;
+        dangers.Refresh(slots, markers: false);
+        check(dangers[0].Valid && dangers[0].Head == Vector3.Zero, "overlay only validates the occupant");
+        length = 12;
+        int previousReads = reads;
+        dangers.Refresh(slots, markers: true);
+        check(!dangers[0].Valid && reads == previousReads, "no out-of-range lookup after table shrinks");
+        survey.HideContacts();
+        dangers.Refresh(slots, markers: true);
+        check(reads == previousReads, "hidden markers do not query objects");
+        check(dangers.Count == 0, "hiding contacts drops stale warnings");
+        Sample(a);
+        survey.Clear();
+        check(dangers.Count == 0, "changing floors drops stale warnings");
+
+        var crowd = Enumerable.Range(1, 30).Select(i => Actor((ulong)(100 + i), i, nameId: mimic)).ToArray();
+        selected = crowd[^1];
+        Sample(crowd);
+        check(dangers.Count == 24 && dangers[0].Enemy is { ObjectId: 130, Targeted: true },
+            "limit keeps a distant target even when encountered last");
+        check(Enumerable.Range(0, dangers.Count).Select(i => dangers[i].Number).Distinct().Count() == 24,
+            "no duplicate badges in a crowd");
+        Sample();
+        check(dangers.Count == 0, "empty scan after crowd");
     }
 
     private static void Lifecycle(string root, Action<bool, string> check)
@@ -227,7 +367,7 @@ internal static class HostChecks
         var framework = Mock<IFramework>(Event);
         var duty = Mock<IDutyState>(Event);
         using var plugin = new Plugin(pi, commands, framework, client, chat, lifecycle, log,
-            condition, duty, Mock<IObjectTable>(), Mock<ITargetManager>(), data, Mock<IGameInventory>());
+            condition, duty, Mock<IObjectTable>(), Mock<ITargetManager>(), data, Mock<IGameInventory>(), Mock<IGameGui>());
         var panel = Field<Panel>(plugin, "panel");
         var settingsFile = Path.Combine(root, "settings.json");
         var update = (IFramework.OnUpdateDelegate)events["Update"];
