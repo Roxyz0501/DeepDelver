@@ -16,6 +16,15 @@ try {
         $manifest.RepoUrl -ne 'https://github.com/Roxyz0501/DeepDelver' -or
         $manifest.IconUrl -ne 'https://raw.githubusercontent.com/Roxyz0501/DeepDelver/main/DeepDelver/images/icon.png' -or
         $manifest.LoadRequiredState -ne 1 -or !$manifest.LoadSync) { throw 'Manifest mismatch' }
+    $source = Get-Content -LiteralPath 'DeepDelver/DeepDelver.json' -Raw -Encoding UTF8 | ConvertFrom-Json
+    foreach ($key in @('InternalName', 'AssemblyVersion', 'Punchline', 'Description')) {
+        if ([string]::IsNullOrWhiteSpace($source.$key) -or $source.$key -cne $manifest.$key) {
+            throw "Source and Release manifests differ for $key"
+        }
+    }
+    if ($source.Punchline -notmatch ' / ' -or $source.Description -cnotmatch '(?s)^できること　.+\n主な操作　.+\n主なコマンド　.+\n\nFeatures — .+\nHow to use — .+\nCommands — .+') {
+        throw 'Missing Japanese or English listing section'
+    }
     $files = @('DeepDelver.dll', 'DeepDelver.json', 'LICENSE', 'images/icon.png')
     $out = New-Item -ItemType Directory -Force -Path (Join-Path $PSScriptRoot 'artifacts')
     $path = Join-Path $out.FullName ("DeepDelver-" + $version + ".zip")

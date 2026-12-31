@@ -29,6 +29,7 @@ internal sealed partial class Panel(Storage storage, Live live, Action languageC
     private Run? selected, reference;
     private readonly bool[] readyList = new bool[3];
     private readonly Bags bags = new();
+    private readonly StandardPluginCommands commandsTab = new(CommandCatalog.Rows);
     internal void Reset() { Trip = new(); Ready = false; Survey.Clear(); Array.Clear(readyList); }
     internal void Logout() { Open = false; bags.Available = null; selected = reference = null; page = 0; }
     internal void NewFloor()
@@ -107,7 +108,8 @@ internal sealed partial class Panel(Storage storage, Live live, Action languageC
                         if (SettingsRequested)
                             ImGui.GetCurrentContext().CurrentTabBar.NextSelectedTabId = ImGui.GetID("###Settings");
                         StandardPluginTabs.DrawStandardTrailingTabs(T("Settings"), "Settings", Settings,
-                            T("Language"), Language, T("Support"), Support);
+                            T("Language"), Language, T("Support"), Support,
+                            commandsLabel: StandardPluginCommands.Title(C.Language), drawCommands: Commands);
                     }
                     finally { ImGui.EndTabBar(); }
                 }
@@ -397,6 +399,8 @@ internal sealed partial class Panel(Storage storage, Live live, Action languageC
         Slider("Warn", C.WarnMinutes, 0, 45, v => C.WarnMinutes = v);
         Slider("Reserve", C.Reserve, 0, 25, v => C.Reserve = v);
     }
+
+    private void Commands() => commandsTab.Draw(C.Language);
 
     private void Language()
     {

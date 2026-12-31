@@ -31,7 +31,9 @@ internal static class Loc
     {
         var text = new System.Text.StringBuilder("× × − · • – / + %");
         foreach (var row in Messages.Values) foreach (var value in row) text.Append(value);
-        foreach (var (_, name) in StandardPluginTabs.Languages) text.Append(name);
+        var commands = new StandardPluginCommands(CommandCatalog.Rows);
+        foreach (var (code, name) in StandardPluginTabs.Languages)
+            text.Append(name).Append(commands.GetFontText(code));
         for (int d = 1; d <= 4; ++d)
             for (int f = 10; f <= Route.Last(d); f += 10)
                 for (int l = 0; l < 7; ++l) text.Append(Guide.Tip(d, f, l));

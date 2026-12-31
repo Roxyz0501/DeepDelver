@@ -12,6 +12,8 @@
 
 Dalamud API 15 用。依存プラグインはありません。Dalamud のカスタムプラグインリポジトリに [Roxyz0501 の共通インデックス](https://raw.githubusercontent.com/Roxyz0501/DalamudPluginRepo/main/repo.json) を登録して有効にし、プラグインインストーラーで **Deep Delver** を検索してください。既に登録している場合は再登録不要です。[配布 ZIP](https://github.com/Roxyz0501/DeepDelver/releases/latest) も利用できます。
 
+攻略パネルの「設定」の右にある **「コマンド」** を開くと、以下の5通りの入力と説明が表示されます。行の右端のコピー記号を押すと、`/ddv mark` のようにスラッシュと空白を含む入力全体をコピーできます。コピーだけではコマンドは実行されません。
+
 | コマンド | 動作 |
 | --- | --- |
 | `/ddv` | 攻略パネルを開閉。取得・描画停止後は再開 |

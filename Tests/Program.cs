@@ -29,6 +29,7 @@ internal static class Program
         Add("Live", LiveChecks.Run(data));
         Add("Services", HostChecks.Run());
         Add("Threat geometry and persistence", ThreatChecks.Logic());
+        CommandChecks.Definitions(Check);
         Logic();
         if (data != null) Ui(data);
         Console.WriteLine($"Passed {total} checks.");
@@ -106,6 +107,7 @@ internal static class Program
         try
         {
             var io = ImGui.GetIO();
+            CommandChecks.Bind();
             io.IniFilename = null;
             io.DeltaTime = 1f/60;
             io.ConfigInputTrickleEventQueue = false;
@@ -127,7 +129,8 @@ internal static class Program
             using var storage = new Storage(testRoot,"Japanese","en");
             for (int i = 0; i < 13; i++) storage.Record(new Run(Guid.NewGuid(), DateTimeOffset.UnixEpoch.AddDays(i),
                 3, 91, 100, 2810, 0, true, [210,260,250,280,355,355,255,225,590,30]));
-            var panel = new DeepDelver.Panel(storage, live, () => {}, _ => {}) { Open = true, Ready = true };
+            int changes = 0;
+            var panel = new DeepDelver.Panel(storage, live, () => changes++, _ => {}) { Open = true, Ready = true };
             panel.Trip.Observe(4, 79, false, 0, DateTimeOffset.UnixEpoch);
             panel.Trip.Observe(4, 79, false, 79000, DateTimeOffset.UnixEpoch);
             panel.NewFloor();
@@ -148,12 +151,15 @@ internal static class Program
                 new(Kind.Return,new(-22,-30),37,"")]);
             s.Marks.Add(new(-20,11));
             s.Cast = s.Focus = s.Contacts[0];
-            var centers = new Vector2[8];
+            var centers = new Vector2[9];
+            bool log = false;
             int visible = -1;
             void Frame()
             {
                 ImGui.NewFrame();
+                if (log) ImGui.LogToClipboard();
                 using (fonts.Push(Storage.LanguageIndex(storage.Config.Language))) panel.Draw(FontProxy.Faces[0]);
+                if (log) ImGui.LogFinish();
                 ImGui.Render();
                 var bar = ctx.TabBars.Buf[0];
                 for (int i = 0; i < bar.Tabs.Size; ++i)
@@ -162,7 +168,7 @@ internal static class Program
                     centers[i] = new(bar.BarRect.Min.X + tab.Offset + tab.Width*.5f, (bar.BarRect.Min.Y+bar.BarRect.Max.Y)*.5f);
                     if (tab.ID == bar.VisibleTabId) visible = i;
                 }
-                Check(bar.Tabs.Size == 8, "8 tabs");
+                Check(bar.Tabs.Size == centers.Length, "9 tabs");
                 Check(ImGui.GetDrawData().TotalVtxCount > 0, "render");
             }
             void Click(Vector2 p)
@@ -175,16 +181,32 @@ internal static class Program
             Frame(); Frame(); Frame();
             for (int lang = 0; lang < 7; ++lang)
             {
-                storage.Config.Language = StandardPluginTabs.Languages[lang].Code;
+                Check(storage.Config.Language == StandardPluginTabs.Languages[lang].Code, "selected UI language");
                 Frame(); Frame();
-                for (int tab = 0; tab < 8; ++tab)
+                for (int tab = 0; tab < centers.Length; ++tab)
                 {
                     Click(centers[tab]);
                     Check(visible == tab, $"UI {lang}/{tab} selected {visible}");
-                    if (lang == 0 || (lang == 2 && tab == 0)) Capture($"ui-{lang}-{tab}");
+                    if (lang == 0 || tab == 6 || (lang == 2 && tab == 0)) Capture($"ui-{lang}-{tab}");
+                    if (tab == 6)
+                    {
+                        CommandChecks.Verify(lang, Click, () =>
+                        {
+                            panel.Ready = false;
+                            log = true;
+                            Frame();
+                            log = false;
+                            panel.Ready = true;
+                        }, Check);
+                        Check(panel.Open && !panel.SettingsRequested && visible == 6 &&
+                            storage.Config.AutoHud && s.Marks.Count == 1, "copy only");
+                    }
                 }
+                Click(centers[7]);
+                CommandChecks.SelectLanguage((lang + 1) % 7, Click);
+                Check(changes == lang + 1, "language callback");
             }
-            storage.Config.Language = "ja";
+            Check(storage.Config.Language == "ja", "back to Japanese");
             panel.SettingsRequested = true;
             Frame(); Frame(); Frame();
             Check(visible == 5 && !panel.SettingsRequested, "open configuration");
@@ -230,7 +252,8 @@ internal static class Program
                 .GetValue(panel)!, "preview outside duty");
             Click(centers[0]);
             Add("Threat overlay", ThreatChecks.Render(storage, live, fonts, Capture));
-            Console.WriteLine("Native rendering: 56 tab/language combinations, settings callback, 4 CJK font faces.");
+            CommandChecks.CheckLayouts(fonts, Check);
+            Console.WriteLine("Native rendering: 63 tab/language combinations, 35 copy clicks, 7 language switches, settings callback, 4 CJK font faces.");
         }
         finally
         {

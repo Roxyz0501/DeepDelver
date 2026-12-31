@@ -54,11 +54,11 @@ public sealed class Plugin : IDalamudPlugin
         command = new CommandInfo(Command) { HelpMessage = T("Command") };
         panel = new Panel(storage, live, () => command.HelpMessage = T("Command"),
             bags => bags.Refresh(inventory, data, client.IsLoggedIn), gui.WorldToScreen);
-        if (!commands.AddHandler("/ddv", command))
+        if (!commands.AddHandler(CommandCatalog.Root, command))
         {
             fonts.Dispose();
             storage.Dispose();
-            throw new InvalidOperationException("Command /ddv already registered.");
+            throw new InvalidOperationException($"Command {CommandCatalog.Root} already registered.");
         }
         framework.Update += Update;
         client.Logout += Logout;
@@ -81,20 +81,21 @@ public sealed class Plugin : IDalamudPlugin
 
     private void Command(string name, string args)
     {
-        switch (args.Trim().ToLowerInvariant())
+        var action = args.Trim().ToLowerInvariant();
+        switch (action)
         {
-            case "hud":
+            case CommandCatalog.Hud:
                 storage.Config.AutoHud = !storage.Config.AutoHud;
                 storage.Changed();
                 return;
-            case "mark":
-            case "undo":
+            case CommandCatalog.Mark:
+            case CommandCatalog.Undo:
                 if (!panel.Ready) { chat.Print(T("Wait"), "Deep Delver"); return; }
-                if (args.Trim().Equals("mark", StringComparison.OrdinalIgnoreCase)) panel.Survey.Mark();
+                if (action == CommandCatalog.Mark) panel.Survey.Mark();
                 else panel.Survey.Undo();
                 chat.Print($"{T("Marked")}  {panel.Survey.Marks.Count}", "Deep Delver");
                 return;
-            case "config": OpenSettings(); return;
+            case CommandCatalog.Config: OpenSettings(); return;
         }
         if (panel.Open && readErrors < 3 && drawErrors < 3 && positionErrors < 3) panel.Open = false;
         else Open();
@@ -269,7 +270,7 @@ public sealed class Plugin : IDalamudPlugin
             host.UiBuilder.Draw -= Draw;
             host.UiBuilder.OpenMainUi -= Open;
             host.UiBuilder.OpenConfigUi -= OpenSettings;
-            commands.RemoveHandler("/ddv");
+            commands.RemoveHandler(CommandCatalog.Root);
             Exit();
             storage.Dispose();
         }
